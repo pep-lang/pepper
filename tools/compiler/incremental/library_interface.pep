@@ -179,7 +179,11 @@ _strip(module: sema.Module, files: HashSet<uint>): Array<(sema.FunctionDef, sema
     for (var st in module.structs) {
         if (st.generic_params.count == 0) {
             for (var method in st.method_members) {
-                strip(sema.method_key(st.name, method.name), method);
+                # A program defines a synthesized member (`__dtor`) itself,
+                # from the body kept here (#586).
+                if (!sema.is_synthesized_member(st, method)) {
+                    strip(sema.method_key(st.name, method.name), method);
+                }
             }
         }
     }

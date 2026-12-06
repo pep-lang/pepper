@@ -11,10 +11,10 @@ import compiler.link;
 import syntax;
 
 ## The `link.RECORD_VERSION` the fingerprint below was taken at.
-const _VERSION: uint = 5;
+const _VERSION: uint = 6;
 
 ## The fingerprint of the record's code at `_VERSION`.
-const _FINGERPRINT = "20fa1b1e632f4cef43f334157b484433";
+const _FINGERPRINT = "e8537eef32ebf8932b60759ad703850c";
 
 [Test]
 the_record_format_matches_its_version() {

@@ -35,7 +35,15 @@ export [Fingerprint] from "fingerprint";
 export [begin_type_ids, end_type_ids] from "type_ids";
 ## Checked units and their records in the build cache.
 export [
-    CheckedUnit, drop_body, finish_checked, full_body, function_facts, interface_hash, resume_checked, settle_merged
+    CheckedUnit,
+    drop_body,
+    finish_checked,
+    full_body,
+    function_facts,
+    interface_hash,
+    is_synthesized_member,
+    resume_checked,
+    settle_merged
 ] from "checked";
 export [
     anchors_of, DeltaBase, function_name, merge_by_place, MergeAnchors, RecordIn, RecordOut, summary_without_place

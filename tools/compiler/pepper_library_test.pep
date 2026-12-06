@@ -297,6 +297,26 @@ a_program_imports_a_pepper_library() {
     expect_contains(stale.stderr, "rebuild the library 'geo'");
 }
 
+# A library struct with a struct field, and a program that counts what
+# making and dropping one leaves allocated.
+const _BAG = "export struct Bag {\n    var items: String[];\n\n    construct() {\n        items = Array<String>();\n    }\n\n    add(name: String) {\n        items.append(name);\n    }\n}\n";
+const _BAG_MAIN = "import bag;\n\nfill() {\n    var b = bag.Bag();\n    b.add(\"x\");\n}\n\nmain(): int {\n    fill();\n    var before = _pep_live_allocs();\n    fill();\n    var after = _pep_live_allocs();\n    print($\"{after - before}\");\n    return 0;\n}\n";
+
+# A library struct the program makes and drops releases its fields: the
+# program defines the struct's `__dtor` from the body the interface keeps,
+# not an empty one (#586).
+[Test]
+an_imported_library_struct_releases_its_fields() {
+    var folder = TempFolder("pepper_library_fields");
+    var root = folder.path;
+    var source = root.join("src").join("bag.pep");
+    write_file(source, _BAG);
+    expect_exit(_pep_build(source, _archive(root.join("lib"), "bag"), ["--lib", "pepper"]), 0);
+    var (built, program) = _build_importer(root, _BAG_MAIN);
+    expect_exit(built, 0);
+    expect_equal(_run_program(program), "0");
+}
+
 # What a program cannot do with an imported Pepper library: call it
 # wrongly (the error names the library's declaration as written, in its
 # interface), use its extension from a file that does not import it,
@@ -758,7 +778,7 @@ a_program_imports_two_pepper_shared_libraries() {
     expect_false(built.stderr.contains("duplicate"));
     # Both libraries are copied beside it, where it finds them.
     expect_true(root.join("app").join(top.file_name().value()).is_file());
-    expect_equal(_run_program(program), "40 41 42 base,top,main 1 1 one heap true 3");
+    expect_equal(_run_program(program), "40 41 42 base,top,main 1 1 leaked 0 3");
     # A library rebuilt with a body edit keeps its interface, and so the
     # program's key, but is copied beside the program again.
     var base_source = root.join("src").join("base.pep");
@@ -769,7 +789,7 @@ a_program_imports_two_pepper_shared_libraries() {
     expect_true(
         File.read_bytes(root.join("app").join(base.file_name().value())).value() == File.read_bytes(base).value()
     );
-    expect_equal(_run_program(program), "40 41 42 base,top,main 1 1 one heap true 3");
+    expect_equal(_run_program(program), "40 41 42 base,top,main 1 1 leaked 0 3");
 
     # Linked by name without the library it needs, `top` is refused: `base`
     # would be neither initialized first nor found.
@@ -788,6 +808,6 @@ a_program_imports_two_pepper_shared_libraries() {
         0
     );
     expect_equal(
-        _run_program(lib.join("main" + toolchain.executable_suffix())), "40 41 42 base,top,main 1 1 one heap true 3"
+        _run_program(lib.join("main" + toolchain.executable_suffix())), "40 41 42 base,top,main 1 1 leaked 0 3"
     );
 }
