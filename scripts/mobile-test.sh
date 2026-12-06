@@ -10,7 +10,8 @@
 # a `name.pep` or a folder with `main.pep`) whose name starts with one of the
 # prefixes (all of them when none is given) is built for each platform, run
 # there, and must exit 0, as tools/pep-doc/examples_test.pep requires on the
-# desktop.
+# desktop. Skipped: the examples in NOT_ON_MOBILE, and folders with a
+# `shared-lib/`, since mobile refuses `--runtime=shared`.
 # Then the prototype apps in docs/examples/mobile/ are built and run: an iOS
 # app calling a Pepper library from Swift in the simulator through the
 # wrappers `--bindings swift` writes, and an Android app calling it in the
@@ -70,6 +71,7 @@ examples() {
     name=$(basename "$path" .pep)
     if [ -d "$path" ]; then
       [ -f "$path/main.pep" ] || continue
+      [ ! -d "$path/shared-lib" ] || continue
       entry="$path/main.pep"
     else
       case "$path" in *.pep) entry="$path" ;; *) continue ;; esac
