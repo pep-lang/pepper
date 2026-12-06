@@ -230,8 +230,7 @@ extend Generator {
             # may make it, and the object of the struct's file, cached without
             # it, would not define it. Like an instantiation, it is defined in
             # each part that uses it.
-            bool synthesized = method.name.starts_with("__") and method.owner.is_none() and method.loc == st.loc;
-            if (!synthesized) {
+            if (!sema.is_synthesized_member(st, method)) {
                 own_function(
                     mangled, method.owner.is_none() ? (method.loc.is_none() ? st.loc : method.loc) : method.owner
                 );

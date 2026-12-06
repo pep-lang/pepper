@@ -2004,8 +2004,10 @@ in runtime files are written from `LocAnchors`). Before writing,
 would skip in a cached file, a summary standing for each: the library's
 non-generic functions and methods outside extensions whose
 `checked.summaries` entry calls through no trait; generic bodies,
-specializations, constructors and functions with a dependent or no
-summary keep theirs.
+specializations, constructors, functions with a dependent or no
+summary, and the members codegen defines in each part that uses them
+(`sema.is_synthesized_member`: a struct's `__dtor`, which an importer
+would otherwise define empty) keep theirs.
 
 A program **imports** it (`import geo;`): `link.load` resolves a module
 import that no dependency or search path answers, and whose name has no

@@ -2,10 +2,10 @@
 # and `top`'s globals and its own, which `top`'s initializes before; the
 # names a box `base` made, `top` filled and this program extended; how many
 # times this thread called `base` (its thread-local is the thread's own);
-# how many of `base`'s thread-locals the ended thread released; and
-# whether `base` counts the allocations the program does, as one heap;
-# and this thread's count after a generic of `base`'s, compiled here,
-# adds two.
+# how many of `base`'s thread-locals the ended thread released; how many
+# allocations another such box leaves, counted by `base` before and by
+# the program after, as one heap; and this thread's count after a generic
+# of `base`'s, compiled here, adds two.
 
 import [Thread] from async;
 import base;
@@ -27,13 +27,15 @@ names(): String {
 
 main(): int {
     var listed = names();
-    # One heap: `base` counts the same allocations as the program.
-    var theirs = base.allocations();
-    var ours = _pep_live_allocs();
+    # One heap, and nothing leaked: `base` counts the allocations the
+    # program frees.
+    var before = base.allocations();
+    names();
+    var leaked = _pep_live_allocs() - before;
     var thread = Thread.spawn(work);
     thread.join();
     print(
-        $"{base.START} {top.NEXT} {AFTER} {listed} {base.count_call()} {base.released.load()} one heap {theirs == ours} {base.count_twice<int>()}"
+        $"{base.START} {top.NEXT} {AFTER} {listed} {base.count_call()} {base.released.load()} leaked {leaked} {base.count_twice<int>()}"
     );
     return 0;
 }

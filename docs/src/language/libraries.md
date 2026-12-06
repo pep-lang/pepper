@@ -137,7 +137,8 @@ and they are not inlined into the program.
 A change inside the body of a function that is not generic usually leaves
 the interface as it was: the program links the new archive without compiling
 anything again. Any other change (a signature, a field, a generic's body, a
-new declaration) writes a new interface, and the program's files that
+constructor's or destructor's body, a new declaration) writes a new
+interface, and the program's files that
 import the library are checked again.
 
 An archive and an interface from different builds of the library are

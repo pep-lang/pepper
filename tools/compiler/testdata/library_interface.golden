@@ -8,7 +8,7 @@ struct Tally@geo/geo [Shared] traits
   field const total: int
   method __release(): void body summary 0,1;0;-
   method __acquire(): void body summary 0,1;0;-
-  method __dtor(): void stripped summary 0,1;0;-
+  method __dtor(): void body summary 0,1;0;-
   constructor Tally@geo/geo(total: int): Tally@geo/geo body summary 0,1;0;-
 struct Box@geo/geo [] traits Holder@geo/geo
   field var __refcount: u32
@@ -16,10 +16,10 @@ struct Box@geo/geo [] traits Holder@geo/geo
   field var count: int
   method __release(): void body summary 0,1;0;-
   method __acquire(): void body summary 0,1;0;-
-  method __dtor(): void stripped summary 0,1;0;-
+  method __dtor(): void body summary 0,1;0;-
   method hold(item: String): void stripped summary 0,1,2;0;-
   method _pep_copy_trait(copies: _Copies): Box@geo/geo stripped summary 0,0,0;0;-
-  method __copy(): Box@geo/geo stripped summary 0,1;0;-
+  method __copy(): Box@geo/geo body summary 0,1;0;-
   constructor Box@geo/geo(): Box@geo/geo body summary 0;0;-
 trait Holder@geo/geo
 function twice@geo/geo(value: T): Array<T> body summary none
