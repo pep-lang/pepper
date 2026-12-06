@@ -21,6 +21,7 @@ import [
     EnumCaseDef,
     Expression,
     FunctionCallExpression,
+    FunctionDef,
     Kind,
     MemberRefExpression,
     MethodCallExpression,
@@ -35,6 +36,17 @@ import [
 ] from "model";
 import [PassState] from "state";
 import [SIMD] from "type_name";
+
+## Whether `method`, a member of `st`, is one the passes synthesize at the
+## struct (`__dtor`, `__copy`) with no owner: codegen defines it in each
+## part that uses it, from its body, since no object is sure to define it.
+##
+## @param st the struct
+## @param method a member of `st`
+## @returns true when it is such a member
+export is_synthesized_member(st: StructDef, method: FunctionDef): bool {
+    return method.name.starts_with("__") and method.owner.is_none() and method.loc == st.loc;
+}
 
 ## The reference count an immortal object (a reference enum's case that
 ## carries nothing) starts at: steps leave it alone from here up.

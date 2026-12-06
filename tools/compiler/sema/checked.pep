@@ -153,17 +153,6 @@ export drop_body(function: FunctionDef) {
     function.pending_body = Optional<PendingBody>.Empty;
 }
 
-## Whether `method`, a member of `st`, is one the passes synthesize at the
-## struct (`__dtor`, `__copy`) with no owner: codegen defines it in each
-## part that uses it, from its body, since no object is sure to define it.
-##
-## @param st the struct
-## @param method a member of `st`
-## @returns true when it is such a member
-export is_synthesized_member(st: StructDef, method: FunctionDef): bool {
-    return method.name.starts_with("__") and method.owner.is_none() and method.loc == st.loc;
-}
-
 ## A copy of `function` without its body: a signature, which copying the
 ## body only to drop it made most of the cost of.
 ##

@@ -297,14 +297,14 @@ a_program_imports_a_pepper_library() {
     expect_contains(stale.stderr, "rebuild the library 'geo'");
 }
 
-# A library struct with a struct field, and a program that counts what
-# making and dropping one leaves allocated.
+# A library struct with a struct field, and a program that copies one and
+# counts what making, copying and dropping them leaves allocated.
 const _BAG = "export struct Bag {\n    var items: String[];\n\n    construct() {\n        items = Array<String>();\n    }\n\n    add(name: String) {\n        items.append(name);\n    }\n}\n";
-const _BAG_MAIN = "import bag;\n\nfill() {\n    var b = bag.Bag();\n    b.add(\"x\");\n}\n\nmain(): int {\n    fill();\n    var before = _pep_live_allocs();\n    fill();\n    var after = _pep_live_allocs();\n    print($\"{after - before}\");\n    return 0;\n}\n";
+const _BAG_MAIN = "import bag;\n\nfill(): String {\n    var b = bag.Bag();\n    b.add(\"x\");\n    var c = copy(b);\n    c.add(\"y\");\n    return $\"{b.items.count} {c.items.count}\";\n}\n\nmain(): int {\n    var counts = fill();\n    var before = _pep_live_allocs();\n    fill();\n    var after = _pep_live_allocs();\n    print($\"{counts} {after - before}\");\n    return 0;\n}\n";
 
 # A library struct the program makes and drops releases its fields: the
-# program defines the struct's `__dtor` from the body the interface keeps,
-# not an empty one (#586).
+# program defines the struct's `__dtor` and `__copy` from the bodies the
+# interface keeps, not empty ones (#586).
 [Test]
 an_imported_library_struct_releases_its_fields() {
     var folder = TempFolder("pepper_library_fields");
@@ -314,7 +314,7 @@ an_imported_library_struct_releases_its_fields() {
     expect_exit(_pep_build(source, _archive(root.join("lib"), "bag"), ["--lib", "pepper"]), 0);
     var (built, program) = _build_importer(root, _BAG_MAIN);
     expect_exit(built, 0);
-    expect_equal(_run_program(program), "0");
+    expect_equal(_run_program(program), "1 2 0");
 }
 
 # What a program cannot do with an imported Pepper library: call it
