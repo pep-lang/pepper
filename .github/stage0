@@ -5,12 +5,14 @@
 # (.github/workflows/stage0.yml) moves this pin: it writes the version,
 # the commit, and the build's SHA256SUMS below these comments.
 version 0.13.0-dev
-commit 78c5b6c11f703ce36d9ad7b0753066ca0c955865
-c94cb700c4d04b5b4b0c60713cb7a8a2311f5e822f0de66d3ff6dd7367f41fd3  pepper-0.13.0-dev-linux-arm64.tar.gz
-ee975b99d257e500e7a1e28ab2df534621430474bc18fba2dfb5b1c09b34c725  pepper-0.13.0-dev-linux-x64.tar.gz
-aa1ecba46bacd9aa9347deb568fd5a2d6e0502669158054618e04fcee320da02  pepper-0.13.0-dev-macos-arm64.tar.gz
-6d2b66c1a53d7e486a60c156980de6ee691de2d2df4d61d853ccfa5d4ed171ae *pepper-0.13.0-dev-windows-x64.zip
-82c4ab6dc1379b48df3c189ac88e498241af844dd64824c1f82646d0a882e137  pepper-install-0.13.0-dev-linux-arm64.tar.gz
-b46787d9b5d85e0f5bd55d21db3a91691d514630c885d1185a99f34004a87734  pepper-install-0.13.0-dev-linux-x64.tar.gz
-a56067493d40c6193a0250d52b479f816ffcb88bd1a5b32f3be8549ca4f656b2  pepper-install-0.13.0-dev-macos-arm64.tar.gz
-1a3198b4bc8acf86426138907c4f3df4dd072724e7d1067a41d73892bb32ef1f *pepper-install-0.13.0-dev-windows-x64.zip
+commit 74ee117e203c501aeb34c349804487aa9bc89854
+c1ab3247fa9daa391ead1e3b0a881cae353b01a118dd299e54fbb00e8362ac17  pepper-0.13.0-dev-linux-arm64.tar.gz
+dba0eed31b1634c24118b6c3b650500eb75618fa3bac961983664357d000dcbf  pepper-0.13.0-dev-linux-x64.tar.gz
+919ec92f5c16375220976891b496292d987a05c7572b5cbaf0294e893b753014  pepper-0.13.0-dev-macos-arm64.tar.gz
+f25196265e3bdf68424c873c345cffe8a8da6e4504993fce7d8711123ea8e59a *pepper-0.13.0-dev-windows-arm64.zip
+60a602ddd3e0ec04432dfbd412ee2431288a51ceea3ec64cf6de2677d9d56055 *pepper-0.13.0-dev-windows-x64.zip
+41bd2de39f82a666d56ca63dd38f372137af884408c6851733f8aebf72297b56  pepper-install-0.13.0-dev-linux-arm64.tar.gz
+83b2dc70f399d5d79dd8a63335d00ad3177fe40c838bc4f11384bc2081989b72  pepper-install-0.13.0-dev-linux-x64.tar.gz
+00a58191feebefef41d45523875de9a9b1f672605a0834615bb777da3cf75e39  pepper-install-0.13.0-dev-macos-arm64.tar.gz
+a894b873294939b6b49ff2ac3aedfa3adef1cd4c549fee7da39380bde0ae6278 *pepper-install-0.13.0-dev-windows-arm64.zip
+f33750db297398c4ceaac780431165e23a6fd0e88fc635b1dd91e59183cca4f3 *pepper-install-0.13.0-dev-windows-x64.zip
